@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Profile - Nguyễn Văn Hữu</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0b3d91, #1958c1);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 24px;
+    }
+    .profile-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      max-width: 420px;
+      width: 100%;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .profile-card img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.55);
+      margin-bottom: 22px;
+    }
+    .profile-card h1 {
+      margin: 0 0 14px;
+      font-size: 2.2rem;
+      letter-spacing: 0.03em;
+    }
+    .profile-card p {
+      margin: 0;
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
+    .profile-card .role {
+      margin-top: 16px;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      display: inline-block;
+      font-weight: 600;
+    }
+    .profile-card .label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+    .profile-card .actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+    .profile-card .actions a {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 120px;
+      padding: 14px 14px;
+      text-decoration: none;
+      color: #0b3d91;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .profile-card .actions a svg {
+      width: 28px;
+      height: 28px;
+    }
+    .profile-card .actions a span {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: inherit;
+    }
+    .profile-card .actions a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 26px rgba(0, 0, 0, 0.16);
+      background: #f4f9ff;
+    }
+    .profile-card .actions a.facebook {
+      color: #1877f2;
+      background: #e8f0fe;
+    }
+    .profile-card .actions a.zalo {
+      color: #0068ff;
+      background: #e6f0ff;
+    }
+    .profile-card .actions a.facebook svg path,
+    .profile-card .actions a.zalo svg path {
+      fill: currentColor;
+    }
+    .profile-card button.gift-button {
+      margin-top: 16px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 999px;
+      background: #ffcc00;
+      color: #0b3d91;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .profile-card button.gift-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.18);
+    }
+    .profile-card form.message-form {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+    .profile-card form.message-form label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .profile-card form.message-form input,
+    .profile-card form.message-form textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      outline: none;
+      resize: vertical;
+    }
+    .profile-card form.message-form input::placeholder,
+    .profile-card form.message-form textarea::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .profile-card form.message-form button {
+      align-self: center;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 999px;
+      background: #4d9fff;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .profile-card form.message-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.18);
+      background: #1e7cff;
+    }
+    .fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .game-card {
+      margin: 0;
+      padding: 24px;
+      width: 420px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #111;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    }
+    .game-card h2 {
+      margin-top: 0;
+    }
+    .game-container {
+      margin: 20px auto;
+      position: relative;
+      width: 400px;
+      height: 400px;
+      background-color: #eee;
+      border: 2px solid #333;
+    }
+    .game-container canvas {
+      display: block;
+      width: 400px;
+      height: 400px;
+    }
+    .game-card .game-message {
+      font-size: 18px;
+      color: #111;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <section class="profile-card">
+    <img src="https://scontent.fhan5-6.fna.fbcdn.net/v/t39.30808-6/637428596_3428034580688047_3437038174322358377_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEPs6VCGjXSztPetSbhxLVrVUKgplj47E5VQqCmWPjsTpKrmATCSAgrx3d8wbPIkoTaQnQSulwEEYkclbczySew&_nc_ohc=5cU7JU70HioQ7kNvwGoyJwP&_nc_oc=AdrYV5HDxmnq5eFI0ioYJIrkTeF2TrlaMc0ydC489MoyhqLR9rxy51BzYB4VmnvhZqI&_nc_zt=23&_nc_ht=scontent.fhan5-6.fna&_nc_gid=6-_huBSHgOC0vEIF2c6v1A&_nc_ss=7a3a8&oh=00_Af301MF2IGHmiGcKAp5DWcN4U5IZi415TmYdpPNhU59_9A&oe=69E4FCCA" alt="Ảnh đại diện Nguyễn Văn Hữu">
+    <div class="label">Digital Profile</div>
+    <h1>Nguyễn Văn Hữu</h1>
+    <p class="role">Nhân viên ADS</p>
+    <div class="actions">
+      <a class="facebook" href="https://www.facebook.com/huu.nguyen2601" target="_blank" rel="noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.83c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34V21.9C18.34 21.12 22 16.99 22 12z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+      <a class="zalo" href="https://zalo.me/0372289884" target="_blank" rel="noreferrer" aria-label="Zalo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 5.95 2 10.5c0 2.95 1.84 5.57 4.82 7.14L6 22l4.16-2.18c.9.24 1.84.37 2.84.37 5.52 0 10-3.95 10-8.5S17.52 2 12 2zm3.22 9.45c0 1.44-1.12 2.61-2.5 2.61-.77 0-1.47-.36-1.94-.92l-1.06 1.45c-.18.25-.53.29-.77.12-.24-.18-.29-.53-.12-.77l1.11-1.51c-.68-.78-1.08-1.76-1.08-2.82 0-2.42 1.98-4.39 4.4-4.39 2.42 0 4.4 1.97 4.4 4.39z"/>
+        </svg>
+        <span>Zalo</span>
+      </a>
+    </div>
+    <button class="gift-button" id="giftButton">Tặng quà</button>
+    <form class="message-form">
+      <label for="sender_name">Tên người gửi</label>
+      <input id="sender_name" type="text" placeholder="Nhập tên của bạn">
+      <label for="sender_message">Lời nhắn</label>
+      <textarea id="sender_message" rows="4" placeholder="Nhập lời nhắn..."></textarea>
+      <button type="button" onclick="sendToTelegram()">Gửi lời nhắn</button>
+    </form>
+  </section>
+  <section class="game-card">
+    <h2>Trò chơi Rắn Săn Mồi</h2>
+    <button class="gift-button" id="startGameButton" style="background: #4CAF50; color: #fff; margin-top: 12px;">Bắt đầu</button>
+    <div class="game-container">
+      <canvas id="gameCanvas" width="400" height="400"></canvas>
+    </div>
+    <div class="game-instructions" style="margin-top: 12px; text-align: left; color: #333; font-size: 14px;">
+      <p style="margin: 0 0 8px;">Hướng dẫn:</p>
+      <ul style="margin: 0; padding-left: 20px; color: #333;">
+        <li>Nhấn <strong>Bắt đầu</strong> để bắt đầu chơi.</li>
+        <li>Dùng phím mũi tên để điều khiển rắn.</li>
+        <li>Ăn thức ăn màu đỏ để tăng điểm.</li>
+        <li>Tránh va vào tường và thân rắn.</li>
+      </ul>
+    </div>
+    <div class="game-message" id="gameMessage">Nhấn Bắt đầu để chơi.</div>
+  </section>
+  <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
+  <script>
+    const button = document.getElementById('giftButton');
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    class Particle {
+      constructor(x, y, hue) {
+        this.x = x;
+        this.y = y;
+        this.radius = random(2, 4);
+        this.speed = random(2, 7);
+        this.angle = random(0, Math.PI * 2);
+        this.vx = Math.cos(this.angle) * this.speed;
+        this.vy = Math.sin(this.angle) * this.speed;
+        this.gravity = 0.12;
+        this.friction = 0.98;
+        this.alpha = 1;
+        this.decay = random(0.012, 0.02);
+        this.hue = hue;
+      }
+
+      update() {
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = `hsl(${this.hue}, 100%, 65%)`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createFirework(x, y) {
+      const hue = random(0, 360);
+      for (let i = 0; i < 80; i++) {
+        particles.push(new Particle(x, y, hue));
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    button.addEventListener('click', () => {
+      const x = window.innerWidth / 2;
+      const y = window.innerHeight / 3;
+      createFirework(x, y);
+    });
+
+    function sendToTelegram() {
+      const token = "8245564384:AAGNZY1LaO0-qbLKYrzgPiTsaSXwv__8768"; // Thay Token của bạn vào đây
+      const chat_id = "8261095261"; // Thay Chat ID của bạn vào đây
+
+      const name = document.getElementById('sender_name').value;
+      const message = document.getElementById('sender_message').value;
+
+      if (!name || !message) {
+        alert("Vui lòng nhập đủ tên và lời nhắn nhé Hữu!");
+        return;
+      }
+
+      const text = `🔔 *Tin nhắn mới từ Profile*\n\n👤 Người gửi: ${name}\n💬 Nội dung: ${message}`;
+      const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(text)}&parse_mode=Markdown`;
+
+      fetch(url)
+        .then(res => {
+          if (res.ok) {
+            alert("Gửi thành công! Kiểm tra Telegram của bạn nhé.");
+            document.getElementById('sender_name').value = "";
+            document.getElementById('sender_message').value = "";
+          } else {
+            alert("Lỗi rồi! Kiểm tra lại Token hoặc Chat ID.");
+          }
+        })
+        .catch(err => alert("Không thể kết nối với Telegram API"));
+    }
+
+    // Snake game
+    const gameCanvas = document.getElementById('gameCanvas');
+    const gameCtx = gameCanvas.getContext('2d');
+    const gameMessage = document.getElementById('gameMessage');
+    const startGameButton = document.getElementById('startGameButton');
+    const blockSize = 20;
+    const canvasSize = 400;
+    let snake = [{ x: 160, y: 160 }];
+    let direction = 'RIGHT';
+    let food = null;
+    let score = 0;
+    const gameSpeed = 100;
+    let gameRunning = false;
+    let gameTimeout = null;
+
+    function initGame() {
+      snake = [{ x: 160, y: 160 }];
+      direction = 'RIGHT';
+      score = 0;
+      food = generateFood();
+      gameMessage.textContent = 'Game đã sẵn sàng. Nhấn Bắt đầu!';
+      drawGameCanvas();
+    }
+
+    function drawSnake() {
+      snake.forEach((segment, index) => {
+        gameCtx.fillStyle = index === 0 ? 'green' : 'lightgreen';
+        gameCtx.fillRect(segment.x, segment.y, blockSize, blockSize);
+      });
+    }
+
+    function drawFood() {
+      gameCtx.fillStyle = 'red';
+      gameCtx.fillRect(food.x, food.y, blockSize, blockSize);
+    }
+
+    function drawScore() {
+      gameCtx.fillStyle = 'black';
+      gameCtx.font = '20px Arial';
+      gameCtx.fillText('Điểm: ' + score, 10, 20);
+    }
+
+    function generateFood() {
+      const x = Math.floor(Math.random() * (canvasSize / blockSize)) * blockSize;
+      const y = Math.floor(Math.random() * (canvasSize / blockSize)) * blockSize;
+      return { x, y };
+    }
+
+    function moveSnake() {
+      const head = { ...snake[0] };
+      if (direction === 'LEFT') head.x -= blockSize;
+      if (direction === 'RIGHT') head.x += blockSize;
+      if (direction === 'UP') head.y -= blockSize;
+      if (direction === 'DOWN') head.y += blockSize;
+      snake.unshift(head);
+
+      if (head.x === food.x && head.y === food.y) {
+        score += 1;
+        food = generateFood();
+      } else {
+        snake.pop();
+      }
+    }
+
+    function checkCollisions() {
+      const head = snake[0];
+      if (head.x < 0 || head.x >= canvasSize || head.y < 0 || head.y >= canvasSize) {
+        return true;
+      }
+      for (let i = 1; i < snake.length; i += 1) {
+        if (head.x === snake[i].x && head.y === snake[i].y) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function changeDirection(event) {
+      if (event.key === 'ArrowLeft' && direction !== 'RIGHT') direction = 'LEFT';
+      if (event.key === 'ArrowRight' && direction !== 'LEFT') direction = 'RIGHT';
+      if (event.key === 'ArrowUp' && direction !== 'DOWN') direction = 'UP';
+      if (event.key === 'ArrowDown' && direction !== 'UP') direction = 'DOWN';
+    }
+
+    function drawGameCanvas() {
+      gameCtx.clearRect(0, 0, canvasSize, canvasSize);
+      drawSnake();
+      drawFood();
+      drawScore();
+    }
+
+    function resetGame() {
+      snake = [{ x: 160, y: 160 }];
+      direction = 'RIGHT';
+      score = 0;
+      food = generateFood();
+      gameMessage.textContent = 'Game đã sẵn sàng. Nhấn Bắt đầu!';
+    }
+
+    function startGame() {
+      if (gameRunning) return;
+      gameRunning = true;
+      resetGame();
+      gameMessage.textContent = 'Đang chơi...';
+      clearTimeout(gameTimeout);
+      gameLoop();
+    }
+
+    function stopGame() {
+      gameRunning = false;
+      clearTimeout(gameTimeout);
+    }
+
+    function gameLoop() {
+      if (!gameRunning) return;
+      drawGameCanvas();
+      moveSnake();
+      if (checkCollisions()) {
+        alert('Game Over! Điểm của bạn là: ' + score);
+        stopGame();
+        resetGame();
+      } else {
+        gameTimeout = setTimeout(gameLoop, gameSpeed);
+      }
+    }
+
+    document.addEventListener('keydown', changeDirection);
+    startGameButton.addEventListener('click', startGame);
+    initGame();
+
+    animate();
+  </script>
+</body>
+</html>
